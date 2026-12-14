@@ -64,6 +64,11 @@ def main():
     by_day = {}
     for r in items.values():
         by_day.setdefault(r["reg"], []).append(r)
+    # 받은 범위 안에서 등록 공고가 없는 날(주말 등)은 빈 배열 파일로 남긴다
+    for n in range(DAYS):
+        d = (today - datetime.timedelta(days=n)).isoformat()
+        if d > oldest or reached_end:
+            by_day.setdefault(d, [])
     os.makedirs(OUT, exist_ok=True)
     for day in sorted(by_day, reverse=True):
         if day < cutoff:
