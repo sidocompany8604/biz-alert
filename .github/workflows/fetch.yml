@@ -1,38 +1,33 @@
-# 기업마당 접속 시험 (1단계). 깃허브 실행기에서 목록 페이지가 열리는지 보고,
-# 받은 페이지와 결과를 data/ 폴더에 저장한다. 시험이 통과하면 매일 실행으로 바꾼다.
+# 기업마당 지원사업 공고 목록을 받아 data/YYYY-MM-DD.json 으로 저장한다.
+# 매일 한국 시간 00:30, 06:30 실행. 바뀐 파일이 있을 때만 커밋한다.
 name: fetch-bizinfo
 on:
+  schedule:
+    - cron: '30 15 * * *'
+    - cron: '30 21 * * *'
+  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/fetch.yml']
-  workflow_dispatch:
+    paths: ['fetch.py', '.github/workflows/fetch.yml']
 permissions:
   contents: write
+concurrency:
+  group: fetch-bizinfo
+  cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: probe
-        run: |
-          mkdir -p data/raw
-          : > data/probe.txt
-          i=0
-          for u in \
-            "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do?rows=100&cpage=1" \
-            "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do?rows=100&cpage=1"; do
-            i=$((i+1))
-            out=$(curl -sS -L -m 60 -A "Mozilla/5.0" -o "data/raw/list$i.html" \
-              -w "%{http_code} %{size_download}bytes %{time_total}s" "$u" 2>&1) || true
-            echo "$u => $out" >> data/probe.txt
-          done
-          date -u +"%FT%TZ" >> data/probe.txt
-          cat data/probe.txt
+      - name: fetch
+        run: python3 fetch.py
       - name: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data
-          git diff --cached --quiet || git commit -m "data: bizinfo probe"
+          git add data
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "data: bizinfo $(TZ=Asia/Seoul date +%F_%H%M)"
+          git pull --rebase
           git push
