@@ -1,1 +1,122 @@
-[]
+[
+ {
+  "id": "PBLN_000000000128463",
+  "field": "내수",
+  "title": "2027년 벤처나라제품 지정 신청 공고",
+  "period": "차수별 상이",
+  "org": "조달청",
+  "agency": "직접수행",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128463"
+ },
+ {
+  "id": "PBLN_000000000128462",
+  "field": "기술",
+  "title": "항만 자율하역이송장비 AX 실증사업 선정계획 공고",
+  "period": "2026-12-28 ~ 2027-01-11",
+  "org": "해양수산부",
+  "agency": "해양수산과학기술진흥원",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128462"
+ },
+ {
+  "id": "PBLN_000000000128461",
+  "field": "내수",
+  "title": "[경기] 남양주시 2027년 서울국제식품산업대전 참가 업체 모집 공고",
+  "period": "2027-01-08 ~ 2027-02-28",
+  "org": "경기도",
+  "agency": "기초자치단체",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128461"
+ },
+ {
+  "id": "PBLN_000000000128460",
+  "field": "경영",
+  "title": "[경남] 거제시 2027년 해양수산사업 공고",
+  "period": "2026-12-21 ~ 2027-01-20",
+  "org": "경상남도",
+  "agency": "기초자치단체",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128460"
+ },
+ {
+  "id": "PBLN_000000000128459",
+  "field": "경영",
+  "title": "[충남] 금산군 2026년 소상공인 노후시설 개선 사업 공고",
+  "period": "2026-12-17 ~ 2026-12-24",
+  "org": "충청남도",
+  "agency": "기초자치단체",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128459"
+ },
+ {
+  "id": "PBLN_000000000128458",
+  "field": "기술",
+  "title": "2026년 6차 무기체계 부품국산화개발 지원사업 연구개발기관 모집 공고",
+  "period": "2026-12-16 ~ 2027-02-02",
+  "org": "방위사업청",
+  "agency": "국방기술진흥연구소",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128458"
+ },
+ {
+  "id": "PBLN_000000000128457",
+  "field": "수출",
+  "title": "[경남] 2027년 일본 동경 국제식품박람회 참가 지원 사업 참가 업체 모집 공고",
+  "period": "2026-12-21 ~ 2027-01-03",
+  "org": "경상남도",
+  "agency": "경남무역",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128457"
+ },
+ {
+  "id": "PBLN_000000000128456",
+  "field": "기술",
+  "title": "[대구] 2026년 창업도시 프로젝트 창업기업 시험인증 분석 지원 사업 지원대상 기업 모집 공고",
+  "period": "2026-12-16 ~ 2027-02-26",
+  "org": "대구광역시",
+  "agency": "한국로봇산업진흥원",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128456"
+ },
+ {
+  "id": "PBLN_000000000128455",
+  "field": "인력",
+  "title": "[대전] 2027년 방산분야 직무 체험형 인턴십 프로그램 참여기업 모집 공고(방산분야 협약형 특성화고 육성 지원사업)",
+  "period": "2026-12-17 ~ 2026-12-28",
+  "org": "대전광역시",
+  "agency": "대전테크노파크",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128455"
+ },
+ {
+  "id": "PBLN_000000000128454",
+  "field": "경영",
+  "title": "2026년 하반기 창업보육센터 신규 사업자 모집 공고",
+  "period": "2026-12-17 ~ 2026-12-28",
+  "org": "중소벤처기업부",
+  "agency": "직접수행",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128454"
+ },
+ {
+  "id": "PBLN_000000000128453",
+  "field": "인력",
+  "title": "[대구] 동구 2027년 중소기업 청년근로자 기숙사 임차비 지원사업 참여기업 모집 공고",
+  "period": "2026-12-17 ~ 2027-01-04",
+  "org": "대구광역시",
+  "agency": "기초자치단체",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128453"
+ },
+ {
+  "id": "PBLN_000000000128452",
+  "field": "수출",
+  "title": "2027년 중국 반려동물산업 수출컨소시엄(광저우 CIPS 전시회) 참가기업 모집 공고",
+  "period": "모집 완료시까지",
+  "org": "중소벤처기업부",
+  "agency": "한국펫산업수출협회",
+  "reg": "2026-12-18",
+  "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128452"
+ }
+]
