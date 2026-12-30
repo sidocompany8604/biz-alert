@@ -1,10 +1,10 @@
-# 기업마당 지원사업 공고 목록을 받아 data/YYYY-MM-DD.json 으로 저장한다.
-# 매일 한국 시간 00:30, 06:30 실행. 바뀐 파일이 있을 때만 커밋한다.
+# 지원사업 공고(기업마당, K-Startup, 소상공인24)를 받아 처음 본 공고를 data/new/날짜.json 에 쌓는다.
+# 매시간 17분(UTC 기준, 깃허브 사정으로 늦게 돌 수 있음) + 수동 실행 + 수집 코드 push 때 실행.
+# 바뀐 파일이 있을 때만 커밋한다 (fetch.py 가 시각만 바뀐 경우엔 파일을 쓰지 않는다).
 name: fetch-bizinfo
 on:
   schedule:
-    - cron: '30 15 * * *'
-    - cron: '30 21 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,17 +17,17 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: fetch
-        run: python3 fetch.py
+        run: python3 fetch.py | tee /tmp/fetch.log
       - name: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -m "data: bizinfo $(TZ=Asia/Seoul date +%F_%H%M)"
-          git pull --rebase
-          git push
+          git commit -m "data: $(grep '^SUMMARY: ' /tmp/fetch.log | cut -c10-) $(TZ=Asia/Seoul date +%F_%H%M)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
