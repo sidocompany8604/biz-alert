@@ -1,20 +1,20 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-30T15:01:15+09:00",
+ "updated": "2026-12-30T23:17:10+09:00",
  "sources": {
   "기업마당": {
-   "ok": false,
-   "last_ok": "2026-12-30T14:59:54+09:00",
-   "error": "1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20002 milliseconds"
+   "ok": true,
+   "last_ok": "2026-12-30T23:17:10+09:00",
+   "error": ""
   },
   "K-Startup": {
    "ok": true,
-   "last_ok": "2026-12-30T15:01:15+09:00",
+   "last_ok": "2026-12-30T23:17:10+09:00",
    "error": ""
   },
   "소상공인24": {
    "ok": true,
-   "last_ok": "2026-12-30T15:01:15+09:00",
+   "last_ok": "2026-12-30T23:17:10+09:00",
    "error": ""
   }
  },
@@ -768,6 +768,26 @@
    "period": "2027-01-04 ~ 2027-01-19",
    "reg": "2026-12-30",
    "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128617"
+  },
+  {
+   "source": "K-Startup",
+   "id": "180037",
+   "field": "민간/시설ㆍ공간ㆍ보육",
+   "title": "[우리금융그룹] 2027년 「디노랩 경남/부산센터 통합 엑셀러레이팅」민간전문운영사(액셀러레이터) 모집공고",
+   "org": "우리금융지주",
+   "period": "2026-12-29 ~ 2027-01-07",
+   "reg": "2026-12-30",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180037"
+  },
+  {
+   "source": "K-Startup",
+   "id": "180048",
+   "field": "공공/글로벌",
+   "title": "2027년 투자연계형 글로벌 액셀러레이팅(GMEP) 주관기관 모집 공고",
+   "org": "창업진흥원",
+   "period": "2026-12-30 ~ 2027-01-26",
+   "reg": "2026-12-30",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180048"
   }
  ]
 }
