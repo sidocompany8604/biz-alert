@@ -19,6 +19,8 @@ NEW_DAYS = 14          # 등록일이 묶음 날짜 기준 14일 이내여야 "�
 KEEP_DAYS = 45         # seen 에서 등록일이 45일 넘은 것만 지운다
 SEED_CUTOFF = "2026-12-28"  # 첫 수집 때 K-Startup·소상공인24 에서 이 날 이하 등록분은 조용히 seen 으로
 STALE_HOURS = 3       # 바뀐 게 없어도 묶음의 성공 시각이 이만큼 낡으면 갱신해 쓴다
+BIZ_MAX_PAGES = 30     # 기업마당 쪽 수 한도 (한 쪽 15건쯤, 14일 창은 20쪽쯤)
+KS_MAX_PAGES = 20      # K-Startup 탭별 쪽 수 한도
 LEGACY_DAYS = 7       # 예전 방식 날짜 파일 data/YYYY-MM-DD.json (기업마당만)
 
 
@@ -67,14 +69,27 @@ def biz_parse(page):
     return rows
 
 
+def biz_page(page):
+    fake = os.environ.get("BIZ_FAKE") and os.path.join(os.environ["BIZ_FAKE"], "기업마당_pages.json")
+    if fake:  # 시험용: 쪽 배열. {"error": ...} 인 쪽은 접속 실패로 친다
+        pages = load(fake, [])
+        pg = pages[page - 1] if page <= len(pages) else []
+        if isinstance(pg, dict):
+            raise RuntimeError(pg["error"])
+        return pg
+    # 접속이 안 되는 러너가 있어 짧게 시도하고 넘어간다 (다음 시간 실행이 다시 시도)
+    return biz_parse(curl(BIZ_LIST.format(page=page), "--connect-timeout", "20", timeout=25, tries=3 if page == 1 else 2))
+
+
 def fetch_bizinfo(cutoff, info):
+    """full 이면 등록일 창(cutoff) 끝까지 훑고, 아니면 id가 모두 seen 인 쪽이 연속 2번 나오면 멈춘다."""
     items, err = {}, ""
-    info["reached_end"], info["oldest"] = False, None
-    first_len = None
-    for page in range(1, 9):
-        try:  # 접속이 안 되는 러너가 있어 짧게 시도하고 넘어간다 (다음 시간 실행이 다시 시도)
-            rows = biz_parse(curl(BIZ_LIST.format(page=page), "--connect-timeout", "20",
-                                  timeout=25, tries=3 if page == 1 else 2))
+    info["reached_end"], info["oldest"], info["full_done"] = False, None, False
+    full, known = info.get("full", True), info.get("known", set())
+    first_len, all_known = None, 0
+    for page in range(1, BIZ_MAX_PAGES + 1):
+        try:
+            rows = biz_page(page)
         except Exception as e:
             err = f"{page}쪽: {e}"
             break
@@ -84,16 +99,20 @@ def fetch_bizinfo(cutoff, info):
         if rows:
             info["oldest"] = min(info["oldest"] or "9", rows[-1]["reg"])
         if not rows or len(rows) < first_len:
-            info["reached_end"] = True
+            info["reached_end"] = info["full_done"] = True
             break
-        if rows[-1]["reg"] < cutoff:
+        if rows[-1]["reg"] < cutoff:  # 등록일 창 밖 -> 정상 종료
+            info["full_done"] = True
+            break
+        all_known = all_known + 1 if all(r["id"] in known for r in rows) else 0
+        if not full and all_known >= 2:  # 이미 본 쪽이 연속 2번 -> 정상 종료
             break
     else:
-        err = err or "쪽 수 한도에 닿음"
-    info["legacy_ok"] = not err
-    out = [dict(r, org="/".join(filter(None, [r["org"], r["agency"]]))) for r in items.values()]
+        info["warn"] = f"일부만 받음({BIZ_MAX_PAGES}쪽 한도)"
+    info["pages"] = page
+    out = [dict(r, org="/".join(filter(None, [r["org"], r.get("agency", "")]))) for r in items.values()]
     for x in out:
-        x.pop("agency")
+        x.pop("agency", None)
     info["rows"] = list(items.values())
     return out, err
 
@@ -105,7 +124,7 @@ def fetch_kstartup(cutoff, info):
     out, errs = {}, []
     for cls in ("PBC010", "PBC020"):
         try:
-            for p in range(1, 9):
+            for p in range(1, KS_MAX_PAGES + 1):
                 t = curl(f"{KS}?page={p}&pbancClssCd={cls}")
                 i = t.find('id="bizPbancList"')
                 blocks = re.split(r'<li class="notice">', t[i:])[1:] if i > 0 else []
@@ -134,6 +153,8 @@ def fetch_kstartup(cutoff, info):
                     raise RuntimeError(f"{cls} 목록에서 공고를 읽지 못함")
                 if not regs or max(regs) < cutoff:
                     break
+            else:
+                info["warn"] = (info.get("warn", "") + f" {cls} 일부만 받음({KS_MAX_PAGES}쪽 한도)").strip()
         except Exception as e:
             errs.append(f"{cls}: {e}")
     return list(out.values()), "; ".join(errs)
@@ -260,17 +281,30 @@ def main():
     prev_src = prev.get("sources", {})
 
     fetchers = {"기업마당": fetch_bizinfo, "K-Startup": fetch_kstartup, "소상공인24": fetch_sbiz24}
-    status, got, info = {}, {}, {}
+    status, got = {}, {}
+    today_s = today.isoformat()
+    infos = {s: {} for s in SOURCES}
+    # 기업마당: 그날 첫 성공 실행(또는 전체 훑기를 한 번도 못 했으면 매번)은 창 끝까지, 그 밖엔 이미 본 쪽 2번 연속에서 멈춤
+    infos["기업마당"].update(full=seen.get("기업마당_전체훑기") != today_s, known=set(seen["기업마당"]))
     for name in SOURCES:
+        info = infos[name]
         try:
-            items, err = fetch_fake(name) if os.environ.get("BIZ_FAKE") else fetchers[name](fetch_from, info)
+            fake = os.environ.get("BIZ_FAKE")
+            if fake and not (name == "기업마당" and os.path.exists(os.path.join(fake, "기업마당_pages.json"))):
+                items, err = fetch_fake(name)
+            else:
+                items, err = fetchers[name](fetch_from, info)
         except Exception as e:  # 예상 못 한 오류도 그 출처만 실패로
             items, err = [], f"{type(e).__name__}: {e}"
         got[name] = items
         ok = not err
         last = now.isoformat() if ok else prev_src.get(name, {}).get("last_ok", "")
-        status[name] = {"ok": ok, "last_ok": last, "error": err[:300]}
-        print(f"{name}: {'성공' if ok else '실패'} {len(items)}건 받음" + (f" / 오류: {err}" if err else ""))
+        note = err or info.get("warn", "")  # 한도에 닿은 경우: 받은 만큼 저장, ok 는 true, error 에 남김
+        status[name] = {"ok": ok, "last_ok": last, "error": note[:300]}
+        extra = f" ({info['pages']}쪽, {'전체 훑기' if info.get('full') else '이미 본 쪽에서 멈춤'})" if "pages" in info else ""
+        print(f"{name}: {'성공' if ok else '실패'} {len(items)}건 받음{extra}" + (f" / {note}" if note else ""))
+        if name == "기업마당" and ok and info.get("full") and info.get("full_done"):
+            seen["기업마당_전체훑기"] = today_s
         if err:
             print(f"::warning::{name} 수집 실패: {err[:200]}")
 
@@ -316,8 +350,8 @@ def main():
         seen[k] = dict(sorted((i, r) for i, r in seen[k].items() if r >= keep_from))
 
     legacy_changed = False
-    if not os.environ.get("BIZ_FAKE") and info.get("rows"):
-        legacy_changed = write_legacy(info["rows"], info, today)
+    if not os.environ.get("BIZ_FAKE") and infos["기업마당"].get("rows"):
+        legacy_changed = write_legacy(infos["기업마당"]["rows"], infos["기업마당"], today)
 
     seen_changed = json.dumps(seen, ensure_ascii=False, sort_keys=True) != seen_before
     if seen_changed:
