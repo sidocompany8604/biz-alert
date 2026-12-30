@@ -1,20 +1,20 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-30T23:17:10+09:00",
+ "updated": "2026-12-31T05:48:39+09:00",
  "sources": {
   "기업마당": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2026-12-30T23:17:10+09:00",
-   "error": ""
+   "error": "1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20002 milliseconds"
   },
   "K-Startup": {
    "ok": true,
-   "last_ok": "2026-12-30T23:17:10+09:00",
+   "last_ok": "2026-12-31T05:48:39+09:00",
    "error": ""
   },
   "소상공인24": {
    "ok": true,
-   "last_ok": "2026-12-30T23:17:10+09:00",
+   "last_ok": "2026-12-31T05:48:39+09:00",
    "error": ""
   }
  },
