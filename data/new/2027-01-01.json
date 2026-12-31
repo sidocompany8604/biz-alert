@@ -1,22 +1,293 @@
 {
  "date": "2027-01-01",
- "updated": "2026-12-31T10:42:48+09:00",
+ "updated": "2026-12-31T16:23:52+09:00",
  "sources": {
   "기업마당": {
-   "ok": false,
-   "last_ok": "2026-12-30T23:17:10+09:00",
-   "error": "1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20000 milliseconds"
+   "ok": true,
+   "last_ok": "2026-12-31T16:23:52+09:00",
+   "error": ""
   },
   "K-Startup": {
    "ok": true,
-   "last_ok": "2026-12-31T10:42:48+09:00",
+   "last_ok": "2026-12-31T16:23:52+09:00",
    "error": ""
   },
   "소상공인24": {
    "ok": true,
-   "last_ok": "2026-12-31T10:42:48+09:00",
+   "last_ok": "2026-12-31T16:23:52+09:00",
    "error": ""
   }
  },
- "items": []
+ "items": [
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128618",
+   "field": "기술",
+   "title": "2027년 북극해 현안대응 해빙-해양-해저환경변화 연구 사업 신규과제(북극해빙 감소) 선정계획 공고",
+   "org": "해양수산부/해양수산과학기술진흥원",
+   "period": "2027-01-11 ~ 2027-02-05",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128618"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128619",
+   "field": "기술",
+   "title": "2027년 북극해 현안대응 해빙-해양-해저환경변화 연구 사업 신규과제(북극 프론티어) 선정계획 공고",
+   "org": "해양수산부/해양수산과학기술진흥원",
+   "period": "2027-01-11 ~ 2027-02-05",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128619"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128620",
+   "field": "수출",
+   "title": "[전남광주] 2026년 중동 상황 대응 긴급 수출물류비 사업 대상 모집 변경 공고",
+   "org": "전남광주통합특별시/전남창조경제혁신센터",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128620"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128621",
+   "field": "기술",
+   "title": "2027년 기후위기 극복을 위한 지능형 대양관측 및 예측연구 사업 신규과제 선정계획 공고",
+   "org": "해양수산부/해양수산과학기술진흥원",
+   "period": "2027-01-11 ~ 2027-02-05",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128621"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128622",
+   "field": "수출",
+   "title": "2027년 미국 플로리다 의료기기 전시회(WHX Miami) 한국관 참가기업 모집 공고",
+   "org": "산업통상부/대한무역투자진흥공사",
+   "period": "2026-12-30 ~ 2027-01-20",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128622"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128623",
+   "field": "기술",
+   "title": "2027년 그린란드 빙하 변동 진단 및 기후변화 대응을 위한 원격탐사 연구사업 신규과제 선정계획 공고",
+   "org": "해양수산부/해양수산과학기술진흥원",
+   "period": "2027-01-11 ~ 2027-02-05",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128623"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128624",
+   "field": "인력",
+   "title": "2027년 장애인고용개선장려금 사업 공고",
+   "org": "고용노동부/한국장애인고용공단",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128624"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128625",
+   "field": "경영",
+   "title": "2027년 지역특화 프로젝트 레전드 50+ 지원사업 통합 공고",
+   "org": "중소벤처기업부/중소벤처기업진흥공단",
+   "period": "추후 공지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128625"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128626",
+   "field": "인력",
+   "title": "2027년 고용창출장려금 및 고용안정장려금 사업 공고",
+   "org": "고용노동부/직접수행",
+   "period": "2027-01-01 ~ 2027-12-31",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128626"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128627",
+   "field": "경영",
+   "title": "2027년 고흥군 단체관광객 유치 인센티브 지원 계획 공고",
+   "org": "전남광주통합특별시/기초자치단체",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128627"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128628",
+   "field": "경영",
+   "title": "2027년 진도군 단체관광객 유치 인센티브 지원 공고",
+   "org": "전남광주통합특별시/기초자치단체",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128628"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128629",
+   "field": "기타",
+   "title": "2027년 소재ㆍ부품ㆍ장비 으뜸기업 7기 선정계획 공고",
+   "org": "산업통상부/한국산업기술기획평가원",
+   "period": "세부사업별 상이",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128629"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128630",
+   "field": "수출",
+   "title": "[충북] 2027년 일본 국제 식품박람회 충북관 참여기업 모집 공고",
+   "org": "충청북도/충청북도기업진흥원",
+   "period": "2026-12-29 ~ 2027-01-07",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128630"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128631",
+   "field": "금융",
+   "title": "[경북] 2027년 중소기업 운전자금(이차보전) 지원 계획 공고",
+   "org": "경상북도/경상북도경제진흥원",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128631"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128632",
+   "field": "금융",
+   "title": "[서울] 관악구 2027년 상반기 중소기업육성기금 융자지원 계획 공고",
+   "org": "서울특별시/기초자치단체",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128632"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128633",
+   "field": "기술",
+   "title": "2027년 미래환경기업 육성 지원사업(기후테크) 추진계획 공고",
+   "org": "지식재산처/한국환경산업기술원",
+   "period": "2027-01-18 ~ 2027-02-01",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128633"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128634",
+   "field": "금융",
+   "title": "[경북] 2027년 창업 및 경쟁력강화 사업자금 지원 계획 공고",
+   "org": "경상북도/경상북도경제진흥원",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128634"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128635",
+   "field": "금융",
+   "title": "[경북] 2027년 벤처기업 육성자금 운용계획 공고",
+   "org": "경상북도/경상북도경제진흥원",
+   "period": "예산 소진시까지",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128635"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128636",
+   "field": "기술",
+   "title": "2027년 1차 보건의료기술 연구개발사업 신규지원 대상과제 통합 공고",
+   "org": "보건복지부/한국보건산업진흥원",
+   "period": "2026-12-30 ~ 2027-01-29",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128636"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128637",
+   "field": "기술",
+   "title": "2027년 수산물 스마트가공 고도화를 위한 Physical AI 적용 기술개발 사업 신규과제 선정계획 공고",
+   "org": "해양수산부/해양수산과학기술진흥원",
+   "period": "2027-01-07 ~ 2027-02-01",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128637"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128638",
+   "field": "금융",
+   "title": "[경북] 2027년 산불피해기업 재해시설자금 이차보전 지원 계획 공고",
+   "org": "경상북도/경상북도경제진흥원",
+   "period": "상시 접수",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128638"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128639",
+   "field": "기술",
+   "title": "2027년 에이전틱 AI 기반 차세대 항만운영 기술개발사업 신규과제 선정계획 공고",
+   "org": "해양수산부/해양수산과학기술진흥원",
+   "period": "2027-01-18 ~ 2027-02-02",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128639"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128640",
+   "field": "수출",
+   "title": "[전북] 2027년 이탈리아 코스모프로프 볼로냐 뷰티 전시회 참여기업 모집 공고",
+   "org": "전북특별자치도/전북특별자치도경제통상진흥원",
+   "period": "2026-12-30 ~ 2027-01-07",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128640"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128641",
+   "field": "수출",
+   "title": "[전북] 2027년 1차 무역사절단(프랑스ㆍ스페인) 참여기업 모집 공고",
+   "org": "전북특별자치도/전북특별자치도경제통상진흥원",
+   "period": "2026-12-30 ~ 2027-01-12",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128641"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128642",
+   "field": "기술",
+   "title": "2027년 5극3특 성장엔진 사업화 지원사업 7개 권역 통합 신규과제 모집 수정 공고",
+   "org": "중소벤처기업부/중소기업기술정보진흥원",
+   "period": "2027-01-11 ~ 2027-01-22",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128642"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128643",
+   "field": "경영",
+   "title": "2027년 지역상권육성 사업 모집 공고",
+   "org": "중소벤처기업부/소상공인시장진흥공단",
+   "period": "2027-01-04 ~ 2027-02-26",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128643"
+  },
+  {
+   "source": "기업마당",
+   "id": "PBLN_000000000128644",
+   "field": "수출",
+   "title": "2027년 1월 인도ㆍ동남아 해상운송 지원사업 공고",
+   "org": "산업통상부/한국무역협회",
+   "period": "2026-12-30 ~ 2027-01-13",
+   "reg": "2026-12-31",
+   "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128644"
+  }
+ ]
 }
