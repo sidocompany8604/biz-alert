@@ -1,21 +1,21 @@
 {
  "date": "2027-01-01",
- "updated": "2026-12-31T16:23:52+09:00",
+ "updated": "2027-01-01T00:41:00+09:00",
  "sources": {
   "기업마당": {
    "ok": true,
-   "last_ok": "2026-12-31T16:23:52+09:00",
+   "last_ok": "2027-01-01T00:41:00+09:00",
    "error": ""
   },
   "K-Startup": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2026-12-31T16:23:52+09:00",
-   "error": ""
+   "error": "PBC010: PBC010 목록을 찾지 못함; PBC020: PBC020 목록을 찾지 못함"
   },
   "소상공인24": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2026-12-31T16:23:52+09:00",
-   "error": ""
+   "error": "www.sbiz24.kr: curl 47 curl: (47) Maximum (50) redirects followed"
   }
  },
  "items": [
