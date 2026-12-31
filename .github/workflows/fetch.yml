@@ -1,10 +1,11 @@
 # 지원사업 공고(기업마당, K-Startup, 소상공인24)를 받아 처음 본 공고를 data/new/날짜.json 에 쌓는다.
-# 매시간 17분(UTC 기준, 깃허브 사정으로 늦게 돌 수 있음) + 수동 실행 + 수집 코드 push 때 실행.
+# 15분마다 시도(깃허브 사정으로 늦거나 건너뛸 수 있음) + 수동 실행 + 수집 코드 push 때 실행.
 # 바뀐 파일이 있을 때만 커밋한다 (fetch.py 가 시각만 바뀐 경우엔 파일을 쓰지 않는다).
 name: fetch-bizinfo
 on:
   schedule:
-    - cron: '17 * * * *'
+    # 깃허브가 예약 실행을 자주 건너뛰어(하루 3번쯤만 돎) 시도 횟수를 늘림. 겹치면 concurrency가 줄을 세운다.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
