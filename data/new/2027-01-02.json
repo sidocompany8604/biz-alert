@@ -1,11 +1,11 @@
 {
  "date": "2027-01-02",
- "updated": "2027-01-01T11:06:46+09:00",
+ "updated": "2027-01-01T18:41:37+09:00",
  "sources": {
   "기업마당": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2027-01-01T11:06:46+09:00",
-   "error": ""
+   "error": "1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20000 milliseconds"
   },
   "K-Startup": {
    "ok": false,
@@ -14,7 +14,7 @@
   },
   "소상공인24": {
    "ok": true,
-   "last_ok": "2027-01-01T11:06:46+09:00",
+   "last_ok": "2027-01-01T18:41:37+09:00",
    "error": ""
   }
  },
