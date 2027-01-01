@@ -1,5 +1,6 @@
 # 지원사업 공고 수집기. 세 출처(기업마당, K-Startup, 소상공인24)의 목록을 받아
 # 처음 본 공고만 "다음 알림 묶음" data/new/YYYY-MM-DD.json 에 쌓는다.
+# 같은 이름의 .txt 는 그 json 을 알림이 그대로 읽을 수 있게 풀어 쓴 글이다.
 # 이미 본 공고는 data/seen.json 에 출처별로 id -> 등록일 로 적어 둔다.
 # 표준 라이브러리 + curl 만 쓴다. 한 출처가 실패해도 나머지는 저장하고, 실패는 묶음 파일에 남긴다.
 #
@@ -214,7 +215,10 @@ def load(path, default):
 
 def dump(path, obj):
     """내용이 바뀐 때만 쓴다. 바뀌었으면 True."""
-    text = json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+    return write_text(path, json.dumps(obj, ensure_ascii=False, indent=1) + "\n")
+
+
+def write_text(path, text):
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
     if text == old:
         return False
@@ -222,6 +226,25 @@ def dump(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return True
+
+
+def bundle_text(b):
+    """묶음 json 내용 -> 알림이 그대로 읽는 글. 출처마다 머리줄 하나, 그 아래 공고 한 줄씩."""
+    def cell(v):
+        return " ".join(str(v or "").split()).replace("|", "/")
+    sources, items = b.get("sources", {}), b.get("items", [])
+    out = [f"묶음 날짜 {b.get('date', '?')} · 파일 갱신 {b.get('updated', '?')}"]
+    for s in dict.fromkeys([*sources, *(x["source"] for x in items)]):
+        st, rows = sources.get(s, {}), [x for x in items if x["source"] == s]
+        lo = st.get("last_ok") or ""
+        lo = f"{lo[5:7]}/{lo[8:10]} {lo[11:16]}" if len(lo) >= 16 else "없음"
+        if st.get("ok", True):
+            out.append(f"## {s}: {len(rows)}건 · 마지막 수집 {lo}")
+        else:
+            out.append(f"## {s}: 수집 실패 ({cell(st.get('error'))[:80]}) · 마지막 성공 {lo}"
+                       + (f" · 그 전에 받은 {len(rows)}건" if rows else ""))
+        out += [" | ".join(cell(x.get(k)) for k in ("field", "title", "org", "period", "reg", "url")) for x in rows]
+    return "\n".join(out) + "\n"
 
 
 def write_legacy(rows, info, today):
@@ -371,6 +394,7 @@ def main():
         print(f"묶음 {batch}: 이번에 {n_new}건 추가 ({why}), 묶음 전체 {len(bundle['items'])}건")
     else:
         print(f"묶음 {batch}: 새 공고 없음, 상태 같음 -> 파일 그대로")
+    write_text(os.path.join(NEW, f"{batch}.txt"), bundle_text(load(bpath, bundle)))  # json 이 그대로여도 txt 가 없거나 다르면 쓴다
     print("출처별 추가: " + ", ".join(f"{s} {added[s]}" for s in SOURCES)
           + " / 겹쳐서 뺌: " + ", ".join(f"{s} {skipped[s]}" for s in SOURCES))
     print(f"SUMMARY: {batch} +{n_new} (" + " ".join(f"{s}:{'ok' if status[s]['ok'] else 'fail'}" for s in SOURCES) + ")")
