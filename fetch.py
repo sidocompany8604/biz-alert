@@ -14,7 +14,7 @@ NEW = os.path.join(DATA, "new")
 SEEN = os.path.join(DATA, "seen.json")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 SOURCES = ["기업마당", "K-Startup", "소상공인24"]
-CUTOFF_HM = (8, 20)    # 이 시각 전에 시작한 실행은 오늘 묶음, 뒤면 내일 묶음
+CUTOFF_HM = (7, 40)    # 이 시각 전에 시작한 실행은 오늘 묶음, 뒤면 내일 묶음 (알림은 07:50)
 NEW_DAYS = 14          # 등록일이 묶음 날짜 기준 14일 이내여야 "새 공고"
 KEEP_DAYS = 45         # seen 에서 등록일이 45일 넘은 것만 지운다
 SEED_CUTOFF = "2026-12-28"  # 첫 수집 때 K-Startup·소상공인24 에서 이 날 이하 등록분은 조용히 seen 으로
