@@ -1,4 +1,4 @@
-묶음 날짜 2027-01-03 · 파일 갱신 2027-01-02T19:38:09+09:00
-## 기업마당: 0건 · 마지막 수집 01/02 19:38
-## K-Startup: 0건 · 마지막 수집 01/02 19:38
+묶음 날짜 2027-01-03 · 파일 갱신 2027-01-03T02:09:37+09:00
+## 기업마당: 수집 실패 (1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20002 milli) · 마지막 성공 01/02 19:38
+## K-Startup: 0건 · 마지막 수집 01/03 02:09
 ## 소상공인24: 수집 실패 (www.sbiz24.kr: curl 56 curl: (56) Recv failure: Connection reset by peer) · 마지막 성공 01/02 12:20
