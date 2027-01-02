@@ -1,34 +1,28 @@
-# 지원사업 공고(기업마당, K-Startup, 소상공인24)를 받아 처음 본 공고를 data/new/날짜.json 에 쌓는다.
-# 15분마다 시도(깃허브 사정으로 늦거나 건너뛸 수 있음) + 수동 실행 + 수집 코드 push 때 실행.
-# 바뀐 파일이 있을 때만 커밋한다 (fetch.py 가 시각만 바뀐 경우엔 파일을 쓰지 않는다).
+# 임시: 부산시 공고 목록 쪽의 모양을 한 번 받아 본다(이 가지는 확인 뒤 지운다).
 name: fetch-bizinfo
 on:
-  schedule:
-    # 깃허브가 예약 실행을 자주 건너뛰어(하루 3번쯤만 돎) 시도 횟수를 늘림. 겹치면 concurrency가 줄을 세운다.
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['fetch.py', '.github/workflows/fetch.yml']
 permissions:
   contents: write
-concurrency:
-  group: fetch-bizinfo
-  cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: fetch
-        run: python3 fetch.py | tee /tmp/fetch.log
+      - name: probe
+        run: |
+          mkdir -p probe
+          for p in robots.txt biz/community07; do
+            n=$(echo "$p" | tr '/' '_')
+            curl -sS -L -m 40 -A "Mozilla/5.0" -o "probe/$n" -w "$p %{http_code} %{size_download} %{url_effective}\n" "https://www.busan.go.kr/$p" >> probe/log.txt 2>&1 || echo "$p curl 실패 $?" >> probe/log.txt
+            sleep 2
+          done
+          cat probe/log.txt
       - name: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -m "data: $(grep '^SUMMARY: ' /tmp/fetch.log | cut -c10-) $(TZ=Asia/Seoul date +%F_%H%M)"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
-          exit 1
+          git add probe
+          git commit -m "probe: 부산시 공고 목록 모양"
+          git push
