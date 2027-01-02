@@ -1,21 +1,21 @@
 {
  "date": "2027-01-03",
- "updated": "2027-01-02T07:55:51+09:00",
+ "updated": "2027-01-02T12:20:14+09:00",
  "sources": {
   "기업마당": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2027-01-02T07:55:51+09:00",
-   "error": ""
+   "error": "1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20002 milliseconds"
   },
   "K-Startup": {
-   "ok": false,
-   "last_ok": "2026-12-31T16:23:52+09:00",
-   "error": "PBC010: PBC010 목록을 찾지 못함; PBC020: PBC020 목록을 찾지 못함"
+   "ok": true,
+   "last_ok": "2027-01-02T12:20:14+09:00",
+   "error": ""
   },
   "소상공인24": {
-   "ok": false,
-   "last_ok": "2027-01-02T02:46:58+09:00",
-   "error": "www.sbiz24.kr: curl 56 curl: (56) Recv failure: Connection reset by peer"
+   "ok": true,
+   "last_ok": "2027-01-02T12:20:14+09:00",
+   "error": ""
   }
  },
  "items": []
