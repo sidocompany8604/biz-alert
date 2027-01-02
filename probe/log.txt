@@ -4,3 +4,9 @@ robots.txt curl 실패 28
 curl: (28) Connection timed out after 40001 milliseconds
 biz/community07 000 0 https://www.busan.go.kr/biz/community07
 biz/community07 curl 실패 28
+curl: (28) Connection timed out after 40001 milliseconds
+robots.txt 000 0 https://www.busan.go.kr/robots.txt
+robots.txt curl 실패 28
+curl: (28) Connection timed out after 40002 milliseconds
+biz/community07 000 0 https://www.busan.go.kr/biz/community07
+biz/community07 curl 실패 28
