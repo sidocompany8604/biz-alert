@@ -1,21 +1,21 @@
 {
  "date": "2027-01-03",
- "updated": "2027-01-02T12:20:14+09:00",
+ "updated": "2027-01-02T19:38:09+09:00",
  "sources": {
   "기업마당": {
-   "ok": false,
-   "last_ok": "2027-01-02T07:55:51+09:00",
-   "error": "1쪽: www.bizinfo.go.kr: curl 28 curl: (28) Connection timed out after 20002 milliseconds"
+   "ok": true,
+   "last_ok": "2027-01-02T19:38:09+09:00",
+   "error": ""
   },
   "K-Startup": {
    "ok": true,
-   "last_ok": "2027-01-02T12:20:14+09:00",
+   "last_ok": "2027-01-02T19:38:09+09:00",
    "error": ""
   },
   "소상공인24": {
-   "ok": true,
+   "ok": false,
    "last_ok": "2027-01-02T12:20:14+09:00",
-   "error": ""
+   "error": "www.sbiz24.kr: curl 56 curl: (56) Recv failure: Connection reset by peer"
   }
  },
  "items": []
